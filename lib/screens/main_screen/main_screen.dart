@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'cubit/main_screen_cubit.dart';
 import 'cubit/main_screen_state.dart';
+import '../history_screen/history_screen_provider.dart';
 
 class MainScreen extends StatefulWidget {
   @override
@@ -18,7 +19,18 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Лабораторная работа'), 
+        leading: IconButton(
+          icon: Icon(Icons.history),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => HistoryScreenProvider(),
+              ),
+            );
+          },
+        ),
+        title: Text('Лабораторная работа'),
       ),
       body: BlocBuilder<MainScreenCubit, MainScreenState>(
         builder: (context, state) {
